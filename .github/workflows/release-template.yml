@@ -10,7 +10,7 @@ on:
 jobs:
   release:
     name: Upload Release Asset
-    runs-on: ubuntu-latest-large
+    runs-on: puzl-ubuntu-latest
     steps:
       - id: secrets
         uses: SonarSource/vault-action-wrapper@v3
@@ -26,5 +26,7 @@ jobs:
           upload-artifact: true
           upload-release-assets: true
         env:
-          GPG_PRIVATE_KEY_PASSPHRASE: ${{ fromJSON(steps.secrets.outputs.vault).gpg_passphrase }}
-          GPG_PRIVATE_KEY_BASE64: ${{ fromJSON(steps.secrets.outputs.vault).gpg_key }}
+          GPG_PRIVATE_KEY_PASSPHRASE: ${{ 
+            fromJSON(steps.secrets.outputs.vault).gpg_passphrase }}
+          GPG_PRIVATE_KEY_BASE64: ${{ 
+            fromJSON(steps.secrets.outputs.vault).gpg_key }}

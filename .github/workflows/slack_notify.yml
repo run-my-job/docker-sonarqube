@@ -1,4 +1,3 @@
----
 name: Slack Notifications
 on:
   check_suite:
@@ -13,8 +12,10 @@ permissions:
 jobs:
   slack-notifications:
     if: >-
-      contains(fromJSON('["main", "master"]'), github.event.check_suite.head_branch) || startsWith(github.event.check_suite.head_branch, 'dogfood-') || startsWith(github.event.check_suite.head_branch, 'branch-')
-    runs-on: ubuntu-latest-large
+      contains(fromJSON('["main", "master"]'), github.event.check_suite.head_branch)
+      || startsWith(github.event.check_suite.head_branch, 'dogfood-') || startsWith(github.event.check_suite.head_branch,
+      'branch-')
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Send Slack Notification
         env:
